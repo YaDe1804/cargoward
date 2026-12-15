@@ -48,7 +48,7 @@ enum Command {
 fn main() -> ExitCode {
     let args = strip_cargo_subcommand_marker(std::env::args_os().collect());
     match Cli::try_parse_from(args) {
-        Ok(cli) => match execute(cli) {
+        Ok(cli) => match execute(&cli) {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {
                 eprintln!("error: {error:#}");
@@ -65,11 +65,9 @@ fn main() -> ExitCode {
     }
 }
 
-fn execute(cli: Cli) -> anyhow::Result<()> {
-    match cli.command {
-        Command::Scan => {
-            Err(cargoward_core::Error::NotImplemented { operation: "scan" }.into())
-        }
+fn execute(cli: &Cli) -> anyhow::Result<()> {
+    match &cli.command {
+        Command::Scan => Err(cargoward_core::Error::NotImplemented { operation: "scan" }.into()),
         Command::Version => {
             println!("cargo-ward {}", env!("CARGO_PKG_VERSION"));
             Ok(())
