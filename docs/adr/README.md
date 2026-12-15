@@ -61,3 +61,4 @@ A work package is not done until:
 | [ADR-0010](ADR-0010-english-only.md) | English as the only project language | Accepted |
 | [ADR-0011](ADR-0011-decision-records-and-roadmaps.md) | Decision records and roadmap snapshots | Accepted |
 | [ADR-0012](ADR-0012-dependency-versions.md) | Dependency and tool versions | Accepted |
+| [ADR-0013](ADR-0013-agents-md-as-tool-neutral-source.md) | AGENTS.md as tool-neutral source of agent rules | Accepted |

@@ -1,6 +1,8 @@
 // Copyright (c) 2026 The cargoward Contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+//! Integration tests for the `cargo-ward` command-line interface.
+
 #![forbid(unsafe_code)]
 
 use assert_cmd::Command;
