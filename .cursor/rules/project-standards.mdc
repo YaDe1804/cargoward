@@ -1,0 +1,54 @@
+---
+description: Decision records, language, roadmap snapshots, and work-package exit criteria
+alwaysApply: true
+---
+
+# Project standards
+
+## Decisions
+
+Record every architecture, dependency, tool, license, data-format, interface,
+CI, naming, and rejected-alternative decision as an ADR in `docs/adr/` before
+the code that implements it, or in the same change.
+
+Use MADR: Context, Decision Drivers, Considered Options, Decision,
+Consequences. Number sequentially (`ADR-0001`, …). Status is Proposed,
+Accepted, Superseded, or Deprecated. Template: `docs/adr/template.md`.
+Process: `docs/adr/README.md`.
+
+Do not rewrite the body of an Accepted ADR. Supersede it with a new ADR that
+links to the old one. The only edit allowed on the old file is a status line
+and a link to the replacement.
+
+## Work packages
+
+Close every work package only when all of these are true:
+
+- `CHANGELOG.md` (`Unreleased`) records the change
+- ADRs cover every decision in the package
+- README status matches the product
+- every public item has rustdoc
+- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test` pass
+
+## Roadmaps
+
+Roadmaps are standalone HTML files in `docs/roadmap/` named
+`cargoward_roadmap_vN.html`. Never overwrite or edit an existing version.
+A new snapshot is a new file.
+
+## Language
+
+English only for code, CLI text, docs, ADRs, issues, and commits.
+
+## Engineering bar
+
+Depend on current stable releases. Follow accepted ADRs. Do not add
+placeholders or `TODO` markers unless the marker cites an issue.
+
+```rust
+// Rejected: a bare marker with no issue.
+// TODO: parse the lockfile
+
+// Accepted: the decision is an ADR, and the marker cites an issue.
+// Tracked in issue #15.
+```

@@ -1,0 +1,5 @@
+[toolchain]
+# Current stable on 2026-12-01 (released 2026-11-27). CI installs this file.
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

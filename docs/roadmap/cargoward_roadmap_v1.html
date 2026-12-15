@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cargoward – Roadmap v1</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;
+        --done:#3fb950;--wip:#d29922;--todo:#6e7681;--accent:#58a6ff;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{max-width:1200px;margin:0 auto;padding:32px 24px 8px}
+  h1{margin:0 0 4px;font-size:28px}
+  .sub{color:var(--muted);font-size:14px}
+  .progress{margin:20px 0 6px;height:10px;background:var(--border);border-radius:6px;overflow:hidden}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--done),var(--wip))}
+  .legend{display:flex;gap:18px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  main{max-width:1200px;margin:0 auto;padding:16px 24px 48px;display:grid;
+       grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--todo);
+        border-radius:10px;padding:16px 18px}
+  .card.done{border-left-color:var(--done)} .card.wip{border-left-color:var(--wip)}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .ap{color:var(--accent);font-weight:600;font-size:13px}
+  h2{margin:2px 0 8px;font-size:17px}
+  .badge{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--border);white-space:nowrap}
+  .done .badge{color:var(--done);border-color:var(--done)}
+  .wip .badge{color:var(--wip);border-color:var(--wip)}
+  .todo .badge{color:var(--muted)}
+  ul{margin:0;padding-left:18px} li{margin:3px 0}
+  .goal{color:var(--muted);font-size:13px;margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+  footer{max-width:1200px;margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>cargoward – Roadmap v1</h1>
+  <div class="sub">Supply-chain firewall for Rust/Cargo · ward family (Lockward, bomward) · AGPL-3.0-only + commercial license · Status: 2026-12-01</div>
+  <div class="progress"><div style="width:5%"></div></div>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--done)"></span>Done</span>
+    <span><span class="dot" style="background:var(--wip)"></span>In progress</span>
+    <span><span class="dot" style="background:var(--todo)"></span>Planned</span>
+    <span>Overall: 0 / 10 work packages done</span>
+  </div>
+</header>
+
+<main>
+  <section class="card wip">
+    <div class="head"><span class="ap">AP0</span><span class="badge">In progress</span></div>
+    <h2>Foundation</h2>
+    <ul>
+      <li>Workspace: cargoward-core + cargoward-cli (binary <code>cargo-ward</code>)</li>
+      <li>License, SPDX headers, community files</li>
+      <li>CI: fmt, clippy -D warnings, tests (3 OS), cargo-deny</li>
+      <li>ADR process + Cursor project rules</li>
+    </ul>
+    <div class="goal">Done when: <code>cargo ward version</code> works, CI green, main protected.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP1</span><span class="badge">Planned</span></div>
+    <h2>Ingest</h2>
+    <ul>
+      <li>Parse Cargo.lock (v3/v4) into internal model</li>
+      <li>Optional enrichment via <code>cargo metadata</code></li>
+      <li>Sources: crates.io, git, path, alternate registries</li>
+      <li>Workspace + dev/build dependency classification</li>
+    </ul>
+    <div class="goal">Done when: real-world lockfiles parse losslessly, fixture tests.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP2</span><span class="badge">Planned</span></div>
+    <h2>Known vulnerabilities</h2>
+    <ul>
+      <li>RustSec advisory DB / OSV matching</li>
+      <li>Offline cache with integrity check</li>
+      <li>Yanked versions, unmaintained notices</li>
+    </ul>
+    <div class="goal">Done when: parity with cargo-audit on reference projects.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP3</span><span class="badge">Planned</span></div>
+    <h2>Build-time code analysis (core USP)</h2>
+    <ul>
+      <li>Detect build.rs and proc-macro crates in the graph</li>
+      <li>Static analysis (syn): network, process spawn, env/secret reads, FS writes outside OUT_DIR</li>
+      <li>Obfuscation signals (encoded blobs, include_bytes of binaries)</li>
+      <li>Diff of build-time code between versions</li>
+    </ul>
+    <div class="goal">Done when: curated malicious samples detected, low false positives on top-500 crates.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP4</span><span class="badge">Planned</span></div>
+    <h2>Registry signals</h2>
+    <ul>
+      <li>crates.io sparse index + API metadata</li>
+      <li>Owner changes, very young versions/crates</li>
+      <li>Typosquatting (distance to popular crates)</li>
+      <li>Polite rate limiting, caching, offline mode</li>
+    </ul>
+    <div class="goal">Done when: signals deterministic and testable via recorded fixtures.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP5</span><span class="badge">Planned</span></div>
+    <h2>Policy &amp; scoring</h2>
+    <ul>
+      <li><code>cargoward.toml</code>: thresholds, allowlist with reason + expiry</li>
+      <li>Risk score per crate, explainable findings</li>
+      <li>Exit codes 0/1/2 consistent with Lockward/bomward</li>
+    </ul>
+    <div class="goal">Done when: policy schema documented and validated.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP6</span><span class="badge">Planned</span></div>
+    <h2>Reports</h2>
+    <ul>
+      <li>Text (human), JSON (stable schema), SARIF 2.1.0</li>
+      <li>CycloneDX SBOM output (bomward-compatible)</li>
+    </ul>
+    <div class="goal">Done when: SARIF shows up in GitHub code scanning.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP7</span><span class="badge">Planned</span></div>
+    <h2>GitHub Action</h2>
+    <ul>
+      <li>Action with prebuilt binaries, PR comments, SARIF upload</li>
+      <li>Test repo cargoward-action-test</li>
+      <li>GitHub Marketplace listing</li>
+    </ul>
+    <div class="goal">Done when: green run in test repo, Marketplace published.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP8</span><span class="badge">Planned</span></div>
+    <h2>Release hardening</h2>
+    <ul>
+      <li>Fuzzing (lockfile + manifest parsers)</li>
+      <li>Release binaries for Win/macOS/Linux, Sigstore signing, own SBOM</li>
+      <li>Publish <code>cargoward</code> to crates.io, v0.1.0</li>
+    </ul>
+    <div class="goal">Done when: signed release v0.1.0 verifiable by users.</div>
+  </section>
+
+  <section class="card todo">
+    <div class="head"><span class="ap">AP9</span><span class="badge">Planned</span></div>
+    <h2>Launch</h2>
+    <ul>
+      <li>Docs site / README with demo</li>
+      <li>r/rust, This Week in Rust, Show HN</li>
+      <li>Cross-links Lockward ↔ bomward ↔ cargoward</li>
+    </ul>
+    <div class="goal">Done when: first external feedback / issues collected.</div>
+  </section>
+</main>
+<footer>Next version: cargoward_roadmap_v2.html (never overwrite older versions).</footer>
+</body>
+</html>
