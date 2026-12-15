@@ -3,7 +3,8 @@
 Supply-chain firewall for Rust and Cargo dependencies. Member of the ward
 family, with Lockward (npm) and bomward (SBOM diffs).
 
-**Status: pre-alpha.** The foundation (roadmap v1, AP0) is in the tree.
+**Status: pre-alpha.** AP0 (roadmap v1 foundation) is complete: the
+workspace, `cargo ward version`, and the `scan` stub pass the CI gates.
 `cargo ward scan` is not implemented and exits 2. Nothing here is a security
 boundary yet. Packages are marked `publish = false`.
 
@@ -76,11 +77,13 @@ separate agreement with the copyright holder. See
 
 ```text
 cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+cargo deny check
 ```
 
 `rust-toolchain.toml` selects the compiler. Decisions live in
-[docs/adr](docs/adr/README.md). Contribution rules are in
+[docs/adr](docs/adr/README.md). Coding-agent rules are in
+[AGENTS.md](AGENTS.md). Contribution rules are in
 [CONTRIBUTING.md](CONTRIBUTING.md). Security reports follow
 [SECURITY.md](SECURITY.md).
